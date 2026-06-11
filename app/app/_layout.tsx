@@ -11,9 +11,9 @@ import { useEffect } from "react";
 import "react-native-reanimated";
 
 import { useColorScheme } from "@/components/useColorScheme";
-import { StarknetConnectorProvider } from "./context/StarknetConnector";
-import { TicTacToeProvider } from "./context/TicTacToeContractConnector";
-import { WagerEscrowProvider } from "./context/WagerEscrowContractConnector";
+import { StarknetConnectorProvider } from "@/context/StarknetConnector";
+import { TicTacToeProvider } from "@/context/TicTacToeContractConnector";
+import { WagerEscrowProvider } from "@/context/WagerEscrowContractConnector";
 
 export {
   // Catch any errors thrown by the Layout component.

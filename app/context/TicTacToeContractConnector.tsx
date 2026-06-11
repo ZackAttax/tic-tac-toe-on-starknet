@@ -3,7 +3,7 @@ import { type Call } from "starknet";
 import { normalizeAddress } from "@/utils/address";
 import { parseCallContractGameResult } from "@/utils/getGameParse";
 import type { Game, GameId } from "@/utils/ultimateTicTacToe";
-import { useStarknetConnector } from "@/app/context/StarknetConnector";
+import { useStarknetConnector } from "@/context/StarknetConnector";
 
 export type { Game, GameId, LocalBoard, BoardSet } from "@/utils/ultimateTicTacToe";
 /** Re-export for legacy imports; prefer `@/utils/getGameParse` for `normalizeBoardSet` in new code. */

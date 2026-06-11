@@ -58,9 +58,12 @@ try {
 }
 
 // Resolve @/* path alias (tsconfig paths) for Metro bundler
-const prevResolveRequest = finalConfig.resolver.resolveRequest;
+const starkzapResolveRequest = finalConfig.resolver.resolveRequest;
 finalConfig.resolver.resolveRequest = (context, moduleName, platform) => {
-  const resolver = prevResolveRequest ?? context.resolveRequest;
+  const resolver =
+    platform === "web"
+      ? context.resolveRequest
+      : starkzapResolveRequest ?? context.resolveRequest;
   if (moduleName.startsWith("@/")) {
     const aliasedPath = path.join(__dirname, moduleName.slice(2));
     return resolver(context, aliasedPath, platform);

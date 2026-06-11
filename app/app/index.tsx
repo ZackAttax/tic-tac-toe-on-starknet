@@ -15,12 +15,12 @@ import { useColorScheme } from "@/components/useColorScheme";
 import {
   type GameId,
   useTicTacToe,
-} from "@/app/context/TicTacToeContractConnector";
-import { useStarknetConnector } from "@/app/context/StarknetConnector";
+} from "@/context/TicTacToeContractConnector";
+import { useStarknetConnector } from "@/context/StarknetConnector";
 import {
   type GetWagerOutcome,
   useWagerEscrow,
-} from "@/app/context/WagerEscrowContractConnector";
+} from "@/context/WagerEscrowContractConnector";
 import { getAcceptEligibility, canResolveWagerUi } from "@/utils/acceptEligibility";
 import { humanStakeToRawAmount } from "@/utils/wagerAmount";
 import { WAGER_TOKEN_DECIMALS } from "@/utils/wagerStackConfig";

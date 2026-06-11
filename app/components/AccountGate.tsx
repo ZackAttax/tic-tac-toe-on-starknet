@@ -6,7 +6,7 @@ import {
   StyleSheet,
 } from "react-native";
 import { Text, View } from "@/components/Themed";
-import { useStarknetConnector } from "@/app/context/StarknetConnector";
+import { useStarknetConnector } from "@/context/StarknetConnector";
 
 export default function AccountGate() {
   const { connectCartridge, connecting, error, account } =

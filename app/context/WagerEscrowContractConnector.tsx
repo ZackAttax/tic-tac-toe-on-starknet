@@ -6,7 +6,7 @@ import {
   parseCallContractWagerResult,
   type WagerRecordParsed,
 } from "@/utils/parseWager";
-import { useStarknetConnector } from "@/app/context/StarknetConnector";
+import { useStarknetConnector } from "@/context/StarknetConnector";
 import { errorIndicatesUnknownWager } from "@/utils/wagerEscrowErrors";
 import type { WagerConfigEncodeInput } from "@/utils/encodeWagerConfig";
 import { encodeWagerConfigCalldata } from "@/utils/encodeWagerConfig";
