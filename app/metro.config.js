@@ -1,16 +1,18 @@
 /* global require, module, __dirname */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { getDefaultConfig } = require("expo/metro-config");
-const { withStarkzap } = require("starkzap-native/metro");
 const path = require("path");
+const fs = require("fs");
 
 const workspaceRoot = path.resolve(__dirname, "../..");
 const starkzapRoot = path.resolve(workspaceRoot, "starkzap");
 const appNodeModules = path.resolve(__dirname, "node_modules");
+const emptyModuleShim = path.resolve(__dirname, "shims/emptyModule.js");
 const reactNativeNodeModules = path.resolve(
   appNodeModules,
   "react-native/node_modules"
 );
+const hasLocalStarkzap = fs.existsSync(starkzapRoot);
 const starkzapNodeModules = path.resolve(starkzapRoot, "node_modules");
 const config = getDefaultConfig(__dirname);
 
@@ -25,16 +27,35 @@ config.resolver.nodeModulesPaths = [
 config.resolver.disableHierarchicalLookup = true;
 config.resolver.extraNodeModules = {
   ...(config.resolver.extraNodeModules || {}),
+  "@fatsolutions/tongo-sdk": emptyModuleShim,
+  "@hyperlane-xyz/registry": emptyModuleShim,
+  "@hyperlane-xyz/sdk": emptyModuleShim,
+  "@hyperlane-xyz/utils": emptyModuleShim,
+  "@solana/web3.js": emptyModuleShim,
   react: path.join(appNodeModules, "react"),
   "react-native": path.join(appNodeModules, "react-native"),
   "react-native-reanimated": path.join(
     appNodeModules,
     "react-native-reanimated"
   ),
-  starkzap: starkzapRoot,
+  ...(hasLocalStarkzap ? { starkzap: starkzapRoot } : {}),
 };
 
-const finalConfig = withStarkzap(config);
+let finalConfig = config;
+try {
+  // Native uses the Starkzap React Native Metro wrapper when available. Web can
+  // still bundle without the local native package installed.
+  const { withStarkzap } = require("starkzap-native/metro");
+  finalConfig = withStarkzap(config);
+} catch (error) {
+  const missingStarkzapMetro =
+    error &&
+    error.code === "MODULE_NOT_FOUND" &&
+    String(error.message || "").includes("starkzap-native/metro");
+  if (!missingStarkzapMetro) {
+    throw error;
+  }
+}
 
 // Resolve @/* path alias (tsconfig paths) for Metro bundler
 const prevResolveRequest = finalConfig.resolver.resolveRequest;
