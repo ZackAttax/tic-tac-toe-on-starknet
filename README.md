@@ -1,5 +1,51 @@
 # tic-tac-toe-on-starknet
 
+Ultimate Tic Tac Toe built across an Expo/React Native app and Cairo smart contracts on Starknet.
+
+This project explores how a familiar game can map to on-chain state while still feeling like a normal app experience. The codebase includes:
+
+- An Expo/React Native app with wallet-aware Starknet connectors.
+- Cairo contracts for game state, protocol integration, wager escrow, mock adapters, and mock ERC20 behavior.
+- App-level tests for wager parsing, move confirmation, eligibility, and game rules.
+- Contract tests for Tic Tac Toe, protocol behavior, integration flows, and wager escrow.
+- Deployment and ABI export scripts for keeping the app aligned with deployed contracts.
+
+## Why this project matters
+
+The useful engineering work here is not just the game. It is the boundary between product behavior and on-chain constraints: keeping UI state understandable, encoding wager rules safely, testing contract assumptions, and documenting the deploy path so the app and contracts can evolve together.
+
+## Tech stack
+
+- TypeScript
+- React Native / Expo
+- Cairo
+- Starknet
+- Vitest
+- Starknet Foundry
+
+## Verification
+
+Run app tests:
+
+```bash
+cd app
+npm test
+```
+
+Run app type checks:
+
+```bash
+cd app
+npm run typecheck
+```
+
+Run contract tests:
+
+```bash
+cd contracts
+snforge test
+```
+
 ## App setup
 
 ### App environment variables
